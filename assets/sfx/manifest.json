@@ -1,0 +1,48 @@
+{
+  "version": "1.0",
+  "effects": [
+    {
+      "id": "whoosh",
+      "file": "whoosh.mp3",
+      "tags": ["transition", "reveal", "swipe"],
+      "license": "placeholder-generated",
+      "source_url": "",
+      "description": "FFmpeg-generated whoosh. Replace with a real CC0 SFX."
+    },
+    {
+      "id": "pop",
+      "file": "pop.mp3",
+      "tags": ["emphasis", "punchline", "highlight"],
+      "license": "placeholder-generated",
+      "source_url": ""
+    },
+    {
+      "id": "impact",
+      "file": "impact.mp3",
+      "tags": ["emphasis", "reveal", "shock"],
+      "license": "placeholder-generated",
+      "source_url": ""
+    },
+    {
+      "id": "chime",
+      "file": "chime.mp3",
+      "tags": ["transition", "positive", "success"],
+      "license": "placeholder-generated",
+      "source_url": ""
+    },
+    {
+      "id": "click",
+      "file": "click.mp3",
+      "tags": ["emphasis", "punchline"],
+      "license": "placeholder-generated",
+      "source_url": ""
+    },
+    {
+      "id": "success",
+      "file": "success.mp3",
+      "tags": ["positive", "reveal", "conclusion"],
+      "license": "placeholder-generated",
+      "source_url": ""
+    }
+  ]
+}

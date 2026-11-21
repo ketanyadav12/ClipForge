@@ -1,0 +1,41 @@
+{
+  "version": "1.0",
+  "tracks": [
+    {
+      "id": "energetic_placeholder_01",
+      "file": "energetic_placeholder_01.mp3",
+      "mood_tags": ["energetic", "upbeat", "motivational", "hype"],
+      "bpm": 128,
+      "license": "placeholder-generated",
+      "source_url": "",
+      "description": "FFmpeg-generated placeholder. Replace with a real CC0 track from Pixabay or Mixkit."
+    },
+    {
+      "id": "calm_placeholder_01",
+      "file": "calm_placeholder_01.mp3",
+      "mood_tags": ["calm", "relaxed", "ambient", "peaceful"],
+      "bpm": 75,
+      "license": "placeholder-generated",
+      "source_url": "",
+      "description": "FFmpeg-generated placeholder. Replace with a real CC0 track."
+    },
+    {
+      "id": "happy_placeholder_01",
+      "file": "happy_placeholder_01.mp3",
+      "mood_tags": ["happy", "cheerful", "positive", "fun"],
+      "bpm": 110,
+      "license": "placeholder-generated",
+      "source_url": "",
+      "description": "FFmpeg-generated placeholder. Replace with a real CC0 track."
+    },
+    {
+      "id": "dramatic_placeholder_01",
+      "file": "dramatic_placeholder_01.mp3",
+      "mood_tags": ["dramatic", "intense", "suspense", "cinematic"],
+      "bpm": 90,
+      "license": "placeholder-generated",
+      "source_url": "",
+      "description": "FFmpeg-generated placeholder. Replace with a real CC0 track."
+    }
+  ]
+}
