@@ -149,18 +149,22 @@ _(Full guide in Phase 4 -- `docs/deployment.md`)_
 
 | Phase | Status | Description |
 |---|---|---|
-| 0 | Done | Repo scaffold, Docker Compose, health checks, DB, seed assets |
-| 1 | Planned | Ingest, transcribe, LLM clip picking, 9:16 crop, captions, basic UI |
-| 2 | Planned | Music, SFX, caption presets, per-clip controls |
-| 3 | Planned | Full UI, clip editor, auth, credits |
-| 4 | Planned | Production hardening, S3, deploy guide, full test suite |
+| 0 | ✅ Done | Repo scaffold, Docker Compose, health checks, DB, seed assets |
+| 1 | ✅ Done | Ingest, transcribe, Gemini clip picking, 9:16 reframe, ASS captions, export; full UI |
+| 2 | 🔜 Next | Mood-matched music + ducking, SFX, caption presets, per-clip music controls |
+| 3 | ⬜ Planned | Full UI, clip editor, auth, credits system |
+| 4 | ⬜ Planned | Production hardening, S3/R2, deploy guide, full test suite |
 
 ---
 
-## Known Limitations (Phase 0)
+## Known Limitations (Phase 1)
 
-- No application logic yet -- health endpoints and stubs only.
-- Whisper model downloads ~460 MB on first use (`small` model).
-- FFmpeg must be available in Docker images (included in both Dockerfiles).
-- SQLite works fine for single-process dev; switch to Postgres for concurrent workers.
-- Worker Dockerfile pulls large ML dependencies (mediapipe, librosa); first build takes ~5-10 min.
+- **First run is slow:** Docker build ~5–10 min (large ML deps). Whisper `small` model downloads ~460 MB on first use inside the worker container.
+- **No real auth yet:** All requests use a single dev user. Auth arrives in Phase 3.
+- **MediaPipe face tracking** is optional — if it fails to load, falls back to center crop (graceful).
+- **librosa audio analysis** is optional — if it fails to load, only LLM scores are used for clip selection.
+- **PySceneDetect** is optional — if it fails, scene change signals are skipped.
+- **Music/SFX are placeholder** FFmpeg-synthesized tones — real audio mixing arrives in Phase 2.
+- **SQLite + single worker** only: use Postgres + multiple worker replicas for production concurrency.
+- **No file cleanup:** Old uploads/clips are not auto-deleted (Phase 4).
+- **YouTube downloads** may fail for age-restricted, region-locked, or DRM-protected content.
