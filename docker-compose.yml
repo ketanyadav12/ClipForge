@@ -1,10 +1,10 @@
 version: "3.9"
 
 x-common-env: &common-env
-  DATABASE_URL: ${DATABASE_URL:-sqlite:///./data/clipforge.db}
+  DATABASE_URL: ${DATABASE_URL:-sqlite:////workspace/data/clipforge.db}
   REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
   STORAGE_BACKEND: ${STORAGE_BACKEND:-local}
-  LOCAL_STORAGE_PATH: ${LOCAL_STORAGE_PATH:-/app/data/uploads}
+  LOCAL_STORAGE_PATH: ${LOCAL_STORAGE_PATH:-/workspace/data/uploads}
   LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
   GEMINI_API_KEY: ${GEMINI_API_KEY:-}
   ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
@@ -14,6 +14,7 @@ x-common-env: &common-env
   MAX_UPLOAD_SIZE_MB: ${MAX_UPLOAD_SIZE_MB:-500}
   MAX_VIDEO_DURATION_SECONDS: ${MAX_VIDEO_DURATION_SECONDS:-3600}
   DEFAULT_USER_CREDITS: ${DEFAULT_USER_CREDITS:-10}
+  MAX_CLIPS_PER_PROJECT: ${MAX_CLIPS_PER_PROJECT:-10}
   FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
   ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3000}
 
@@ -39,11 +40,12 @@ services:
     ports:
       - "8000:8000"
     volumes:
-      - ./api:/app
-      - ./data:/app/data
-      - ./assets:/app/assets
+      - ./api:/workspace/api        # live-reload
+      - ./data:/workspace/data      # shared storage
+      - ./assets:/workspace/assets  # music/sfx
     environment:
       <<: *common-env
+      PYTHONPATH: /workspace
     depends_on:
       redis:
         condition: service_healthy
@@ -60,13 +62,13 @@ services:
       dockerfile: Dockerfile
     restart: unless-stopped
     volumes:
-      - ./worker:/app
-      - ./api:/api
-      - ./data:/app/data
-      - ./assets:/app/assets
+      - ./worker:/workspace/worker  # live-reload
+      - ./api:/workspace/api        # access api models + db
+      - ./data:/workspace/data      # shared storage
+      - ./assets:/workspace/assets  # music/sfx
     environment:
       <<: *common-env
-      PYTHONPATH: /app:/api
+      PYTHONPATH: /workspace
     depends_on:
       redis:
         condition: service_healthy
@@ -90,7 +92,7 @@ services:
     depends_on:
       - api
 
-  # PostgreSQL profile -- activate with: docker compose --profile postgres up
+  # PostgreSQL -- activate with: docker compose --profile postgres up
   db:
     image: postgres:16-alpine
     profiles: ["postgres"]

@@ -1,11 +1,9 @@
 """
 ClipForge RQ worker entry point.
-Run: rq worker --url redis://localhost:6379/0 clipforge
+Run via: python -m worker.main
 """
 import logging
 import os
-from redis import Redis
-from rq import Worker, Queue
 
 logging.basicConfig(
     level=logging.INFO,
@@ -15,12 +13,15 @@ logger = logging.getLogger("clipforge.worker")
 
 
 def main():
+    from redis import Redis
+    from rq import Worker, Queue
+
     redis_url = os.getenv("REDIS_URL", "redis://redis:6379/0")
     conn = Redis.from_url(redis_url)
     queues = [Queue("clipforge", connection=conn)]
-    worker = Worker(queues, connection=conn)
-    logger.info("ClipForge RQ worker starting on queue 'clipforge'...")
-    worker.work(with_scheduler=True)
+    worker = Worker(queues, connection=conn, name=f"worker-{os.getpid()}")
+    logger.info(f"ClipForge RQ worker ready on queue 'clipforge' (pid={os.getpid()})")
+    worker.work(with_scheduler=True, burst=False)
 
 
 if __name__ == "__main__":
