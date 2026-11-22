@@ -1,0 +1,9 @@
+# Railway config for ClipForge Worker service
+[build]
+  builder        = "DOCKERFILE"
+  dockerfilePath = "Dockerfile"
+
+[deploy]
+  startCommand      = "python -m worker.main"
+  restartPolicyType = "ON_FAILURE"
+  restartPolicyMaxRetries = 5

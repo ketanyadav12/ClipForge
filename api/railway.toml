@@ -1,0 +1,13 @@
+# Railway config for ClipForge API service
+[build]
+  builder      = "DOCKERFILE"
+  dockerfilePath = "Dockerfile"
+
+[deploy]
+  startCommand = "alembic upgrade head && uvicorn api.main:app --host 0.0.0.0 --port $PORT"
+  restartPolicyType = "ON_FAILURE"
+  restartPolicyMaxRetries = 3
+
+[healthcheck]
+  path     = "/health"
+  timeout  = 30

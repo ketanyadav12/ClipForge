@@ -1,0 +1,15 @@
+# ClipForge root netlify.toml — tells Netlify this is a monorepo
+# and to build only the web/ subdirectory.
+[build]
+  base    = "web"
+  command = "npm install --legacy-peer-deps && npm run build"
+  publish = "web/.next"
+
+[build.environment]
+  NODE_VERSION               = "20"
+  NEXT_TELEMETRY_DISABLED    = "1"
+  # Set this in Netlify UI: Site Settings > Environment Variables
+  # NEXT_PUBLIC_API_URL = https://your-api.railway.app
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

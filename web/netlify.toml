@@ -1,0 +1,22 @@
+[build]
+  base    = "web"
+  command = "npm install --legacy-peer-deps && npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# Redirect /api/* calls to the Railway backend (set NEXT_PUBLIC_API_URL in Netlify env vars)
+[[redirects]]
+  from   = "/api/*"
+  to     = "https://your-api.railway.app/:splat"
+  status = 200
+  force  = true
+
+[dev]
+  command = "npm run dev"
+  port    = 3000
