@@ -2,7 +2,7 @@ rq==1.16.2
 redis==5.2.1
 faster-whisper==1.0.3
 yt-dlp==2024.11.18
-pyscenedetect[opencv]==0.6.4
+scenedetect[opencv]==0.6.4
 mediapipe==0.10.18
 pydub==0.25.1
 librosa==0.10.2
