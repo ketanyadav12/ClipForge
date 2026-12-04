@@ -3,7 +3,7 @@
 [build]
   base    = "web"
   command = "npm install --legacy-peer-deps && npm run build"
-  publish = "web/.next"
+  publish = ".next"
 
 [build.environment]
   NODE_VERSION               = "20"
